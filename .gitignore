@@ -1,0 +1,26 @@
+# Composer
+/vendor/
+composer.lock
+
+# Environment & local credentials
+.env
+.env.local
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary & Log files
+*.log
+/scratch/
+/tmp/
+
+# SQLite local testing db (optional - exclude if tracking demo database)
+# database/placement_portal.sqlite
