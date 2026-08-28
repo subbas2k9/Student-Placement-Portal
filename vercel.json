@@ -3,15 +3,6 @@
   "functions": {
     "api/**/*.php": {
       "runtime": "vercel-php@0.7.2"
-    },
-    "backend/api/**/*.php": {
-      "runtime": "vercel-php@0.7.2"
-    },
-    "frontend/**/*.php": {
-      "runtime": "vercel-php@0.7.2"
-    },
-    "*.php": {
-      "runtime": "vercel-php@0.7.2"
     }
   },
   "routes": [
@@ -24,60 +15,8 @@
       "dest": "/backend/uploads/$1"
     },
     {
-      "src": "/api/(.*)",
-      "dest": "/backend/api/$1"
-    },
-    {
-      "src": "/admin/(.*)",
-      "dest": "/frontend/admin/$1"
-    },
-    {
-      "src": "/student/(.*)",
-      "dest": "/frontend/student/$1"
-    },
-    {
-      "src": "/recruiter/(.*)",
-      "dest": "/frontend/recruiter/$1"
-    },
-    {
-      "src": "/auth/(.*)",
-      "dest": "/frontend/auth/$1"
-    },
-    {
-      "src": "/jobs",
-      "dest": "/frontend/jobs.php"
-    },
-    {
-      "src": "/job-details",
-      "dest": "/frontend/job-details.php"
-    },
-    {
-      "src": "/companies",
-      "dest": "/frontend/companies.php"
-    },
-    {
-      "src": "/about",
-      "dest": "/frontend/about.php"
-    },
-    {
-      "src": "/contact",
-      "dest": "/frontend/contact.php"
-    },
-    {
-      "src": "/403",
-      "dest": "/frontend/403.php"
-    },
-    {
-      "src": "/404",
-      "dest": "/frontend/404.php"
-    },
-    {
-      "src": "/",
-      "dest": "/frontend/index.php"
-    },
-    {
       "src": "/(.*)",
-      "dest": "/frontend/$1"
+      "dest": "/api/index.php"
     }
   ]
 }
