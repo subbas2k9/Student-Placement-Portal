@@ -53,7 +53,7 @@ echo.
 REM Automatically open browser
 start http://localhost:8000
 
-REM Launch PHP built-in server
-"%PHP_EXE%" -S localhost:8000
+REM Launch PHP built-in server with router
+"%PHP_EXE%" -S localhost:8000 router.php
 
 pause

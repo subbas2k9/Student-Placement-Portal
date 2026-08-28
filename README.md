@@ -178,84 +178,51 @@ Open **[http://localhost:8000](http://localhost:8000)** in your browser.
 
 ## 📁 Folder Structure
 
+---
+
+## 🚀 Deployment Options
+
+### ⚡ Deploy to Vercel (1-Click Ready)
+This project is configured with `vercel.json` and `@vercel/php` serverless execution.
+1. Push your repository to GitHub.
+2. Go to [vercel.com](https://vercel.com) ➔ **"Add New Project"** ➔ Import repository.
+3. Vercel automatically detects `vercel.json` and deploys your application.
+4. *(Optional)* Add Cloud MySQL environment variables (`DB_HOST`, `DB_USER`, `DB_PASS`, etc.) or use the built-in SQLite auto-runner.
+5. See [DEPLOYMENT.md](file:///d:/%F0%9F%8E%93%20Student%20Placement%20Portal/DEPLOYMENT.md) for full instructions.
+
+---
+
+## 📁 Folder Structure (Separated Backend & Frontend)
+
 ```
 student-placement-portal/
-├── assets/
-│   ├── css/
-│   │   └── style.css            # Modern CSS design system & tokens
-│   ├── js/
-│   │   ├── main.js              # UI handlers, modals, quick login
-│   │   └── charts.js            # Chart.js analytics visualizer
-│   └── images/                  # Graphical assets & placeholders
-├── config/
-│   ├── config.php               # Global constants & upload rules
-│   └── database.php             # Resilient PDO connection & auto-seeder
-├── database/
-│   ├── database.sql             # Complete MySQL schema & demo seed dataset
-│   └── placement_portal.sqlite  # Zero-config SQLite fallback storage
-├── includes/
-│   ├── auth.php                 # Authentication & role middleware
-│   ├── functions.php            # Helper utilities & XSS escaping
-│   ├── header.php               # HTML5 header & CDN scripts
-│   ├── footer.php               # Public & dashboard footer
-│   ├── navbar.php               # Public sticky navigation bar
-│   └── sidebar.php              # Role-specific dashboard sidebar
-├── auth/
-│   ├── login.php                # Sign in with 1-click demo switcher
-│   ├── register.php             # Dual-tab registration (Student/Recruiter)
-│   ├── logout.php               # Safe session cleanup
-│   └── forgot-password.php      # Password recovery simulation
-├── student/
-│   ├── dashboard.php            # Student KPI workspace & checklist
-│   ├── profile.php              # Multi-tab portfolio editor
-│   ├── resume.php               # PDF resume manager & previewer
-│   ├── jobs.php                 # Job catalog with eligibility checks
-│   ├── apply.php                # Application submission processor
-│   ├── applications.php         # 5-step visual timeline ATS tracker
-│   ├── placement-status.php     # Official placement offer slip
-│   ├── notifications.php        # Notification center
-│   └── settings.php             # Account & password settings
-├── recruiter/
-│   ├── dashboard.php            # Recruiter workspace & candidate funnel
-│   ├── profile.php              # Company profile & HR contact
-│   ├── create-job.php           # Post campus opening
-│   ├── edit-job.php             # Edit existing opening
-│   ├── jobs.php                 # Manage posted jobs
-│   ├── applications.php         # Recruiter ATS candidate pipeline
-│   ├── candidates.php           # Talent search directory
-│   ├── candidate-detail.php     # Detailed candidate dossier & resume
-│   ├── interviews.php           # Interview schedule & outcome feedback
-│   ├── notifications.php        # Recruiter notifications
-│   └── settings.php             # Recruiter security settings
-├── admin/
-│   ├── dashboard.php            # Executive KPIs & interactive charts
-│   ├── students.php             # Student management & CSV export
-│   ├── student-detail.php       # Student dossier review
-│   ├── companies.php            # Employer approvals & moderation
-│   ├── jobs.php                 # Master job opening moderation
-│   ├── applications.php         # Global application oversight
-│   ├── placements.php           # Placement ledger & CSV export
-│   ├── reports.php              # Printable institutional summary
-│   ├── contact-messages.php     # Inquiries inbox
-│   ├── users.php                # User credentials administration
-│   └── settings.php             # Portal configuration
-├── uploads/
-│   ├── resumes/                 # PDF resumes storage
-│   ├── logos/                   # Company branding
-│   └── offers/                  # Official offer letters
-├── api/
-│   └── notifications.php        # AJAX notification endpoints
-├── index.php                    # Public landing page & stats
-├── jobs.php                     # Public job board with filters
-├── job-details.php              # Job view with eligibility check
-├── companies.php                # Hiring partners showcase
-├── about.php                    # About placement cell
-├── contact.php                  # Public inquiry form
-├── install.php                  # Web database setup & diagnostics
-├── 404.php                      # Not found page
-├── 403.php                      # Forbidden access page
-├── .gitignore                   # Git ignore rules
-└── README.md                    # Project documentation
+├── backend/                     # ⚙️ Core Business Logic & Data Layer
+│   ├── api/                     # JSON REST API endpoints (auth, jobs, applications)
+│   ├── config/                  # Dynamic config & environment loaders
+│   ├── database/                # MySQL schema (database.sql) & SQLite db
+│   ├── includes/                # Auth guards, utility functions, session middleware
+│   └── uploads/                 # Storage for resumes, logos, and offers
+│
+├── frontend/                    # 🎨 Presentation & User Interface
+│   ├── assets/
+│   │   ├── css/style.css        # Modern CSS design system & tokens
+│   │   ├── js/main.js           # UI handlers, modals, quick login
+│   │   └── js/charts.js         # Chart.js analytics visualizer
+│   ├── student/                 # Student portal views
+│   ├── recruiter/               # Recruiter portal views
+│   ├── admin/                   # Admin & Placement Officer portal views
+│   ├── auth/                    # Login, Register, Forgot Password views
+│   ├── index.php                # Landing page & stats
+│   ├── jobs.php                 # Public job board with filters
+│   ├── job-details.php          # Job details & application view
+│   ├── companies.php            # Hiring partners showcase
+│   ├── about.php                # About placement cell
+│   └── contact.php              # Public inquiry form
+│
+├── vercel.json                  # 🌐 Vercel Serverless Routing & Runtime Config
+├── .env.example                 # 🔑 Environment variables template
+├── DEPLOYMENT.md                # 📖 Step-by-step deployment guide
+└── start.bat                    # ⚡ 1-click local development server
 ```
 
 ---
